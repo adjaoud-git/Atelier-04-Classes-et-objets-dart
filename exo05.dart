@@ -15,6 +15,7 @@ class Cercle extends Forme {
     return 3.14159 * rayon * rayon;
   }
 }
+
 class Rectangle extends Forme {
   final double longueur;
   final double largeur;
@@ -27,3 +28,14 @@ class Rectangle extends Forme {
   }
 }
 
+void main() {
+  var c1 = Cercle(5);
+  var r1 = Rectangle(4, 3);
+
+  c1.afficherMessage();
+  print("Aire cercle : ${c1.calculerAire()}");
+
+  r1.afficherMessage();
+  print("Aire rectangle : ${r1.calculerAire()}");
+
+}
