@@ -15,14 +15,14 @@ class Livre extends Media {
 
   @override
   void afficherType() {
-    print("Livre : $titre par [$auteur].");
+    print("leLivre : $titre par [$auteur].");
   }
 }
+
 class Film extends Media {
   final int dureeMinutes;
 
   Film(String titre, this.dureeMinutes) : super(titre);
-
 
   @override
   void afficherType() {
@@ -30,3 +30,14 @@ class Film extends Media {
   }
 }
 
+void main() {
+  List<Media> catalogue = [];
+  catalogue.add(Livre("Harry P", " Rowling"));
+  catalogue.add(Livre("Le Petit", "Exupéry"));
+  catalogue.add(Film("Inters", 169));
+  catalogue.add(Film("Avatar", 162));
+
+  for (var media in catalogue) {
+    media.afficherType();
+  }
+}
