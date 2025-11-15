@@ -1,18 +1,22 @@
 class Livre {
   String titre;
   String auteur;
-  Livre(this.titre, this.auteur);
+  static int totalLivres = 0;
+
+  int _pages;
+
+  Livre(this.titre, this.auteur, [this._pages = 200])
+   {
+    totalLivres++;
+    }
+
+  int get pages => _pages;
 
   void afficherInfos() {
-    print("Titre: [$titre], Auteur: [$auteur]");
+    print("Titre: [$titre], Auteur: [$auteur], Pages: [$pages]");
   }
-}
 
-void main() {
-  var l1 = Livre("jon", "J.K.");
-  var l2 = Livre("trunk", "Soon");
-
-  l1.afficherInfos();
-  l2.afficherInfos();
-
+  static void afficherTotal() {
+    print("Le total de livres : $totalLivres");
+  }
 }
